@@ -22,6 +22,7 @@ Limitations: Tabea
 Outlier detection: Louis
 - seprate notebook
 
+
 ### TO-DO:
 
 Data preparation: Jannick
@@ -29,9 +30,6 @@ Data preparation: Jannick
 
 Univariate: Tabea
 - adjust to customer name/ branch
-
-Additional features: Louis
-- specify results of outlier detection
 
 Multivariate: Basti
 - add rectengular ratio

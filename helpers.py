@@ -7,6 +7,8 @@ from ezdxf.path import make_path                                        # <<< NE
 import os                                                           # <<< NEW (imports; may also be moved to the top)
 import re
 import numpy as np
+import pandas as pd
+import seaborn as sns
 from matplotlib.path import Path
 from matplotlib.patches import PathPatch, Rectangle
 from matplotlib.collections import PatchCollection
@@ -338,6 +340,49 @@ def get_corner_density(path, angle_thresh=30.0):
     return n * 1000 / length
 
 
+def get_statistics(var, name, whis=1.5):
+    q1, q3 = var.quantile(0.25), var.quantile(0.75)
+    iqr = q3 - q1
+
+    statistics = pd.Series({
+        "q25": q1,
+        "q75": q3,
+        "min": var.min(),
+        "max": var.max(),
+        "range": var.max() - var.min(),
+        "iqr": iqr,
+        "n_outliers_iqr": ((var < q1 - whis * iqr) | (var > q3 + whis * iqr)).sum(),
+    })
+
+    print(round(statistics.to_frame(name=name), 2))
+    return None
+
+
+def get_boxplot(var, name, whis=1.5):
+    fig, ax = plt.subplots(1, 1, figsize=(14, 5))
+
+    sns.boxplot(x=var, whis=whis, ax=ax)
+    ax.set_title(f"Boxplot of {name}")
+    ax.set_xlabel(name)
+
+    plt.tight_layout()
+    plt.show()
+
+
+def plot_outliers(var, name, ascending=False, whis=1.5):
+    clean_data = pd.read_excel("customers_sales_with_dxf_data.xlsx")
+
+    var = var.sort_values(ascending=ascending)
+
+    q1, q3 = var.quantile(0.25), var.quantile(0.75)
+    iqr = q3 - q1
+
+    for i, v in var.items():
+        if (v < q1 - whis * iqr) or (v > q3 + whis * iqr):
+            print(name, ": ", v)
+            plot_dxf("10991360_editet/" + clean_data["file_name"].loc[i])
+
+
 def get_number_of_holes(path, area_tolerance=1e-3):
     """
     Estimate the number of holes (internal cutouts) in a DXF file.
@@ -473,6 +518,8 @@ def plot_dxf(file_path):
     plt.ylabel("Y")
     plt.grid(True)
     plt.show()
+        
+
 
 def get_dxf_extent(path):                                           # <<< NEW
     """
