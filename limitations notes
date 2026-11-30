@@ -1,6 +1,24 @@
 Missing information: 
 - material (type, material thickness,...)
-- specific machine parameters (cutting speed, cutter speed, power, retrieval time per sheet, removal time per big part,...)
-- distribution of parts per sheet
+- specific machine parameters:
+    - cutting speed
+    - retrieval speed of the Sortmaster and the smartgate ejection mechanisms
+    - time needed for sheet changeing
+- unknown method for parts placement on a sheet, no optimization of used area
 - organisational effort: time for potential change of tools/ materials/ settings per batch (not per part)
 - long term information about coustomer/ order structure
+
+Assumptions:
+- Assumption made for retrieval time per part for both retrieval methods, static time assumed, 5 and 8 seconds for 
+  Sortmaster and Smartgate
+
+- Assumption for sheet exchange time with 30seconds for a full exchange until work can be resumed
+
+- Cutting Speed is not explicitly stated but comparable to similar machines, cutting speed of comparable machines can be viewed on page 32 of the following Trumpf brochure:
+"https://www.trumpf.com/filestorage/TRUMPF_SG/user_upload/TRUMPF-2D-laser-cutting-machines-brochure-EN.pdf"
+
+- Usable sheet size is assumed at 3000mm by 1500mm 
+
+- SmartGate is used for parts between 30mmx30mm and 160mmX160mm
+
+- SortMaster is used for parts between 90mmX60mm and 2000mmx1500mm
