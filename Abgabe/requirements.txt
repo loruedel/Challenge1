@@ -1,0 +1,10 @@
+pandas
+matplotlib
+ezdxf
+shapely
+jupyter
+seaborn
+openpyxl
+numpy
+scipy
+networkx
