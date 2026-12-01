@@ -7,3 +7,4 @@ Code run order:
 4. univariate_analyis
 5. bivariate and multivariate analysis
 6. outlier detection
+7. trulaser_order_times
