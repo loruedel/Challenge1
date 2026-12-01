@@ -7,8 +7,3 @@ seaborn
 openpyxl
 numpy
 scipy
-networkx
-re
-difflib
-os
-math
